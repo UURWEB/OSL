@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ocean Star Line</title>
+  <meta name="description" content="Ocean Star Line operates passenger ships and shipping services across the U.U.R. and beyond." />
+  <style>
+    :root {
+      --navy: #0d2f66;
+      --blue: #1e5fbf;
+      --light-blue: #dbe9ff;
+      --white: #ffffff;
+      --ink: #0f1725;
+      --soft: #eef4ff;
+      --gray: #5a677d;
+      --border: rgba(13,47,102,0.14);
+      --shadow: 0 16px 35px rgba(8, 27, 58, 0.12);
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 30%, #eef5ff 100%);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.95rem;
+      border-bottom: 3px solid var(--blue);
+    }
+    .topbar .inner,
+    header .inner,
+    .section-inner,
+    footer .inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .topbar .inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(13,47,102,0.12);
+    }
+    header .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .brand-text small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 2px;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 1.28rem;
+      letter-spacing: 0.02em;
+    }
+    .logo-mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #3e84ef, var(--navy));
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.22), 0 10px 18px rgba(8, 27, 58, 0.18);
+      flex: 0 0 auto;
+    }
+    .logo-mark svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+    nav a:hover { background: var(--soft); color: var(--navy); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: var(--white);
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 36px rgba(8, 27, 58, 0.18);
+    }
+    .button.secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(110deg, rgba(7,22,46,0.88), rgba(17,67,138,0.66)),
+        url('assets/oceanliner.jpg') center/cover no-repeat;
+      color: var(--white);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -120px -110px auto;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .hero .section-inner {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      padding: 80px 0 72px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.4rem, 4.7vw, 4.5rem);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0 0 26px;
+      font-size: 1.08rem;
+      max-width: 700px;
+      color: rgba(255,255,255,0.92);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .hero .button.secondary {
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.24);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .hero-stats .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .hero-stats strong {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.20);
+      backdrop-filter: blur(8px);
+    }
+    .hero-card img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .hero-card .caption {
+      padding: 18px;
+      display: grid;
+      gap: 8px;
+    }
+    .hero-card .caption strong {
+      font-size: 1.12rem;
+    }
+    .hero-card .caption span { color: rgba(255,255,255,0.86); }
+
+    section {
+      padding: 70px 0;
+    }
+    .section-title {
+      margin-bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      color: var(--navy);
+      line-height: 1.05;
+    }
+    .section-title p {
+      margin: 10px 0 0;
+      max-width: 690px;
+      color: var(--gray);
+    }
+
+    .cards-3,
+    .cards-4,
+    .gallery,
+    .timeline {
+      display: grid;
+      gap: 22px;
+    }
+    .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+    .card p { margin: 0; color: var(--gray); }
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #dbe8ff, #f4f8ff);
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 14px;
+      border: 1px solid rgba(30,95,191,0.14);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .feature-photo {
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      min-height: 100%;
+      background: white;
+    }
+    .feature-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 400px;
+    }
+    .split-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .service-list {
+      display: grid;
+      gap: 16px;
+    }
+    .service-item {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--soft);
+      border: 1px solid rgba(30,95,191,0.10);
+    }
+    .service-item strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .image-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .image-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .image-card .copy {
+      padding: 18px;
+    }
+    .image-card .copy h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.18rem;
+    }
+    .image-card .copy p {
+      margin: 0;
+      color: var(--gray);
+    }
+
+    .route-panel {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .route-list {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .route {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(13,47,102,0.09);
+    }
+    .route:last-child { border-bottom: 0; }
+    .route strong { display: block; color: var(--navy); margin-bottom: 6px; }
+    .route span { color: var(--gray); }
+
+    .band {
+      background: linear-gradient(135deg, #0a2b5f, #174fa2);
+      color: white;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .band .section-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+    .band h2 { color: white; margin: 0 0 8px; }
+    .band p { margin: 0; color: rgba(255,255,255,0.88); }
+
+    footer {
+      background: #08172f;
+      color: white;
+      padding: 28px 0 40px;
+    }
+    footer .inner {
+      display: grid;
+      gap: 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .footer-grid h4 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+    .footer-grid p, .footer-grid li, .footer-grid a {
+      color: rgba(255,255,255,0.78);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .footer-note {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.62);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero .section-inner,
+      .feature-grid,
+      .route-panel,
+      .band .section-inner {
+        grid-template-columns: 1fr;
+      }
+      .cards-3, .cards-4, .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .hero-stats,
+      .cards-3,
+      .cards-4,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+      .topbar .inner,
+      header .inner {
+        justify-content: center;
+      }
+      .hero .section-inner { padding: 62px 0 56px; }
+      .brand-text span { font-size: 1.08rem; }
+      .section-title h2 { font-size: 1.8rem; }
+      .button { width: 100%; }
+      .hero-actions { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="inner">
+      <div>Ocean Star Line &mdash; Passenger Service and Shipping Across the U.U.R.</div>
+      <div>Ocean Star House &bull; Harbor Operations &bull; Fleet Offices</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="inner">
+      <a href="#top" class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" role="img">
+            <polygon points="50,6 60,38 94,38 67,58 77,92 50,71 23,92 33,58 6,38 40,38"></polygon>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <small>Ocean Star Line</small>
+          <span>Blue Water. White Star. Reliable Passage.</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#passenger">Passenger Ships</a></li>
+          <li><a href="#shipping">Shipping</a></li>
+          <li><a href="#fleet">Fleet</a></li>
+          <li><a href="#ports">Ports</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="section-inner">
+        <div>
+          <div class="eyebrow">Ocean Star Line</div>
+          <h1>Passenger ships and shipping under one trusted name.</h1>
+          <p>
+            Ocean Star Line serves the waters of the U.U.R. with dependable passenger sailings,
+            harbor-linked cargo service, and waterfront logistics built around modern ocean operations.
+            From portside terminals to blue-water vessels, our line connects people, freight, and trade.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#passenger">Explore Passenger Service</a>
+            <a class="button secondary" href="#shipping">View Shipping Services</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Passenger</strong>
+              <span>Ocean voyages, port arrivals, and harbor connections</span>
+            </div>
+            <div class="stat">
+              <strong>Shipping</strong>
+              <span>Freight movement, dock operations, and cargo handling</span>
+            </div>
+            <div class="stat">
+              <strong>Fleet</strong>
+              <span>Ocean liners, freighters, and working harbor vessels</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="assets/freighter.jpg" alt="Ocean Star vessel at the waterfront" />
+          <div class="caption">
+            <strong>Working the waterfront.</strong>
+            <span>Ocean Star vessels support both passenger traffic and active shipping lanes.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-inner">
+        <div class="section-title">
+          <div>
+            <h2>Built for the harbor, ready for the open sea.</h2>
+            <p>
+              Ocean Star Line blends the public face of passenger travel with the practical strength of cargo shipping.
+              Our operations support waterfront trade, dockside loading, passenger movement, and day-to-day port service.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="icon-badge">OS</div>
+            <h3>Passenger Sailings</h3>
+            <p>
+              Passenger ships offering seaborne travel, ocean crossings, and harbor-to-harbor service under the Ocean Star name.
+            </p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">FX</div>
+            <h3>Freight and Shipping</h3>
+            <p>
+              Managed shipping service for commercial cargo, dockside handling, warehousing support, and regular vessel movement.
+            </p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">PT</div>
+            <h3>Port Operations</h3>
+            <p>
+              Harbor facilities, loading zones, support buildings, and coordinated movement for both passengers and shipping clients.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="passenger">
+      <div class="section-inner">
+        <div class="section-title">
+          <div>
+            <h2>Passenger ships with a classic ocean-line identity.</h2>
+            <p>
+              Ocean Star Line maintains passenger service built around comfort, dependable schedules, and a strong waterfront presence.
+              Whether arriving at the city docks or departing on an ocean voyage, the line carries the same blue-and-white standard.
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-photo">
+            <img src="assets/oceanliner.jpg" alt="Ocean Star passenger liner at sea" />
+          </div>
+          <div class="split-stack">
+            <div class="card">
+              <h3>Passenger Experience</h3>
+              <p>
+                Our passenger service emphasizes well-kept vessels, recognizable branding, smooth embarkation, and a clear connection between city terminals and ocean travel.
+              </p>
+            </div>
+            <div class="service-list">
+              <div class="service-item">
+                <strong>Ocean Voyages</strong>
+                Scheduled passenger routes and grand liner departures from established docks and passenger terminals.
+              </div>
+              <div class="service-item">
+                <strong>Harbor Arrivals</strong>
+                Purpose-built docking zones for orderly arrival, embarkation, and waterfront transfer.
+              </div>
+              <div class="service-item">
+                <strong>Private and Charter Service</strong>
+                Selected voyage support for special sailings, hosted travel, and organized groups.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shipping">
+      <div class="section-inner">
+        <div class="section-title">
+          <div>
+            <h2>Shipping service for cargo, trade, and port logistics.</h2>
+            <p>
+              Beyond passenger travel, Ocean Star Line is a working shipping company. Our docks, support structures,
+              storage areas, and freighters keep goods moving through active harbor channels and business districts.
+            </p>
+          </div>
+        </div>
+
+        <div class="route-panel">
+          <div class="route-list">
+            <div class="route">
+              <strong>Cargo Transfer and Dock Handling</strong>
+              <span>Coordinated loading and unloading with accessible waterfront support.</span>
+            </div>
+            <div class="route">
+              <strong>Warehouse-Linked Operations</strong>
+              <span>Harbor-adjacent support buildings for freight staging, management, and onward delivery.</span>
+            </div>
+            <div class="route">
+              <strong>Commercial Shipping Support</strong>
+              <span>Service for companies, suppliers, waterfront merchants, and industrial clients.</span>
+            </div>
+            <div class="route">
+              <strong>Mixed-Fleet Flexibility</strong>
+              <span>Vessels and infrastructure suited to both passenger-facing and freight-facing work.</span>
+            </div>
+          </div>
+          <div class="feature-photo">
+            <img src="assets/dockyard.jpg" alt="Ocean Star harbor dock with cargo area" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fleet">
+      <div class="section-inner">
+        <div class="section-title">
+          <div>
+            <h2>Fleet and facilities.</h2>
+            <p>
+              A quick look at the vessels and harbor spaces that represent the Ocean Star Line name.
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <article class="image-card">
+            <img src="assets/freighter.jpg" alt="Ocean Star vessel seen from the water" />
+            <div class="copy">
+              <h3>Working Harbor Vessel</h3>
+              <p>Supporting active cargo movement, urban dockside access, and steady shoreline operations.</p>
+            </div>
+          </article>
+          <article class="image-card">
+            <img src="assets/passenger_stern.jpg" alt="Passenger ship docked at the harbor" />
+            <div class="copy">
+              <h3>Passenger Ship at Dock</h3>
+              <p>Passenger-facing service with recognizable ocean-line styling and orderly boarding access.</p>
+            </div>
+          </article>
+          <article class="image-card">
+            <img src="assets/warehouse.jpg" alt="Harbor warehouse and operations space" />
+            <div class="copy">
+              <h3>Harbor Operations Building</h3>
+              <p>Dockside support structures for administration, storage, service work, and logistics.</p>
+            </div>
+          </article>
+          <article class="image-card">
+            <img src="assets/oceanliner.jpg" alt="Ocean liner from the stern at sea" />
+            <div class="copy">
+              <h3>Open-Water Ocean Liner</h3>
+              <p>A flagship-style vessel representing the public image of Ocean Star passenger service.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ports">
+      <div class="section-inner">
+        <div class="section-title">
+          <div>
+            <h2>Port presence and operating model.</h2>
+            <p>
+              Ocean Star Line works at the intersection of passenger travel and shipping. That means our infrastructure is built
+              not only for appearance, but for movement: freight, departures, arrivals, loading, unloading, and harbor support.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="card">
+            <h3>1. Port Entry</h3>
+            <p>Vessels approach from active sea lanes and align with designated harbor access and docking positions.</p>
+          </article>
+          <article class="card">
+            <h3>2. Dockside Service</h3>
+            <p>Passengers disembark or board while cargo crews and harbor teams manage freight handling nearby.</p>
+          </article>
+          <article class="card">
+            <h3>3. City Connection</h3>
+            <p>From the waterfront, Ocean Star service links into business districts, storage areas, and onward movement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-inner">
+        <div>
+          <h2>Ocean Star Line</h2>
+          <p>Passenger ships. Shipping. Harbor reliability under the blue flag and white star.</p>
+        </div>
+        <a class="button secondary" href="#contact">Contact Ocean Star</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="inner">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" style="color:white; margin-bottom:12px; display:inline-flex;">
+            <div class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 100 100" role="img">
+                <polygon points="50,6 60,38 94,38 67,58 77,92 50,71 23,92 33,58 6,38 40,38"></polygon>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <small style="color:#a9c7ff;">Ocean Star Line</small>
+              <span style="color:white;">Passenger and Shipping Services</span>
+            </div>
+          </a>
+          <p>
+            Ocean Star Line is a maritime company serving both passenger travel and freight movement, with a focus on dependable vessels, harbor operations, and waterfront service.
+          </p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li>Passenger Ship Service</li>
+            <li>Commercial Shipping</li>
+            <li>Dockside Cargo Handling</li>
+            <li>Harbor Operations</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Ocean Star House</li>
+            <li>Harbor District, U.U.R.</li>
+            <li>Passenger Office and Shipping Office</li>
+            <li>Blue Flag &bull; White Star Standard</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">
+        Ocean Star Line &mdash; official company website layout for GitHub Pages. All navigation is contained within this single page for easy upload and publishing.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
